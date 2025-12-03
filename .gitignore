@@ -27,6 +27,10 @@ wheels/
 .env
 my_agent/.env
 
+# OAuth 2.0 인증 파일 (민감 정보)
+client_secret.json
+token.pickle
+
 # IDE
 .vscode/
 .idea/
@@ -48,6 +52,7 @@ test_*.py
 *.json
 !requirements.txt
 !prompts/*.txt
+!client_secret.json.example
 
 # ADK
 .adk/

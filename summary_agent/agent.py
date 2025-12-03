@@ -150,27 +150,6 @@ def summarize_youtube_video_tool(
     if comment_analysis:
         result['comment_analysis'] = comment_analysis
     
-    # Notion에 자동 저장
-    print(f"\n{'='*60}")
-    print(f"📝 Notion에 저장 중...")
-    print(f"{'='*60}\n")
-    
-    try:
-        notion_result = save_analysis_to_notion(result)
-        if notion_result.get('success'):
-            print(f"✅ Notion 저장 완료!")
-            print(f"   페이지: {notion_result.get('url')}\n")
-            result['notion_url'] = notion_result.get('url')
-            result['notion_saved'] = True
-        else:
-            print(f"⚠️ Notion 저장 실패: {notion_result.get('message')}\n")
-            result['notion_saved'] = False
-            result['notion_error'] = notion_result.get('message')
-    except Exception as e:
-        print(f"❌ Notion 저장 오류: {e}\n")
-        result['notion_saved'] = False
-        result['notion_error'] = str(e)
-    
     return result
 
 
@@ -238,6 +217,47 @@ def ask_about_video_tool(video_url: str, question: str) -> str:
         return f"오류: {str(e)}"
 
 
+def save_summary_to_notion_tool(video_url: str) -> Dict:
+    """
+    YouTube 요약 분석을 Notion에 저장
+    
+    Args:
+        video_url: YouTube 영상 URL
+        
+    Returns:
+        Notion 저장 결과
+    """
+    print(f"\n{'='*60}")
+    print("📝 요약 분석 Notion 저장")
+    print(f"{'='*60}\n")
+    
+    # 분석 실행
+    result = summarize_youtube_video_tool(video_url)
+    
+    if 'error' in result:
+        return result
+    
+    # Notion 저장
+    try:
+        notion_result = save_analysis_to_notion(result)
+        if notion_result.get('success'):
+            print(f"✅ Notion 저장 완료!")
+            print(f"   페이지: {notion_result.get('url')}\n")
+            return {
+                'success': True,
+                'url': notion_result.get('url'),
+                'message': '요약 분석이 Notion에 저장되었습니다.'
+            }
+        else:
+            return notion_result
+    except Exception as e:
+        return {
+            'success': False,
+            'error': str(e),
+            'message': f'Notion 저장 실패: {str(e)}'
+        }
+
+
 # 프롬프트 로드
 def load_instruction():
     """Agent instruction 프롬프트 파일 로드"""
@@ -257,5 +277,10 @@ root_agent = Agent(
     name='youtube_summary',
     description='YouTube 영상을 초고속으로 요약하는 AI 에이전트 (YouTube Summary with ChatGPT 스타일)',
     instruction=load_instruction(),
-    tools=[summarize_youtube_video_tool, get_key_moments_tool, ask_about_video_tool],
+    tools=[
+        summarize_youtube_video_tool,
+        get_key_moments_tool,
+        ask_about_video_tool,
+        save_summary_to_notion_tool
+    ],
 )

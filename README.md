@@ -1,156 +1,149 @@
-# YouTube Content Analyzer Agent
+# YouTube 분석 에이전트
 
-Google Agent Kit을 사용한 YouTube 콘텐츠 분석 에이전트입니다.
+AI를 활용한 YouTube 영상 분석 및 마케팅 전략 도구입니다.
 
-## 기능
+---
 
-### 1. 영상 콘텐츠 분석
-- ✅ YouTube 영상의 음성을 텍스트로 추출 (Google Cloud Speech-to-Text API)
-- ✅ AI 기반 텍스트 오타 자동 교정 (말투는 유지)
-- ✅ 콘텐츠 구조 분석 (인트로, 본문, 마무리)
-- ✅ 조회수 성공 요인 파악
-- ✅ 핵심 키워드 및 주제 추출
+## 📋 사전 준비사항
 
-### 2. 댓글 분석
-- ✅ YouTube Data API v3로 댓글 수집
-- ✅ 시청자 반응 검토 및 요약
-- ✅ 긍정/부정 피드백 분류
-- ✅ 개선점 도출
+### 1. Python 설치 (필수)
+- **Python 3.10 이상** 필요
+- 다운로드: https://www.python.org/downloads/
+- ⚠️ **중요**: 설치 시 "Add Python to PATH" 체크박스를 **반드시** 선택하세요!
 
-### 3. 다음 콘텐츠 제안
-- ✅ 댓글 반응 기반 콘텐츠 아이디어 제시
-- ✅ 타겟 오디언스 분석
-- ✅ 차별화 포인트 제안
+### 2. API 키 설정 (필수)
 
-## 필수 요구사항
+#### Google Gemini API 키
+1. https://aistudio.google.com/app/apikey 접속
+2. "Create API Key" 클릭
+3. API 키 복사
 
-### 1. Google Cloud 설정
-```bash
-# Google Cloud SDK 설치 후
-gcloud auth application-default login
+#### YouTube Data API 키
+1. https://console.cloud.google.com/ 접속
+2. 새 프로젝트 생성
+3. "YouTube Data API v3" 검색 후 활성화
+4. "사용자 인증 정보" → "API 키 만들기"
 
-# 또는 서비스 계정 키 사용
-export GOOGLE_APPLICATION_CREDENTIALS="path/to/service-account-key.json"
+#### 환경 변수 설정
+시스템 환경 변수에 다음을 추가하세요:
+
+**Windows 10/11 설정 방법:**
+1. 시작 메뉴 → "환경 변수" 검색
+2. "시스템 환경 변수 편집" 클릭
+3. "환경 변수" 버튼 클릭
+4. "사용자 변수" 섹션에서 "새로 만들기" 클릭
+5. 다음 변수들을 하나씩 추가:
+   
+   **첫 번째 변수:**
+   - 변수 이름: `GOOGLE_API_KEY`
+   - 변수 값: (위에서 받은 Gemini API 키 붙여넣기)
+   
+   **두 번째 변수:**
+   - 변수 이름: `YOUTUBE_API_KEY`
+   - 변수 값: (위에서 받은 YouTube API 키 붙여넣기)
+
+6. 모두 "확인" 클릭
+7. ⚠️ **컴퓨터 재시작** (환경 변수 적용을 위해 필수!)
+
+---
+
+## 🚀 사용 방법
+
+### 첫 실행
+1. `run.bat` 파일을 **더블클릭**
+2. 필요한 프로그램들이 자동으로 설치됩니다 (최초 1회, 3~5분 소요)
+3. 브라우저가 자동으로 열립니다
+
+### 이후 실행
+- `run.bat` 파일을 더블클릭하면 바로 실행됩니다
+
+### 종료 방법
+- 검은 창(명령 프롬프트)에서 `Ctrl + C` 누르기
+
+---
+
+## 💡 기능
+
+### 1. 기본 분석
+- YouTube 영상 URL 입력
+- 자막, 댓글, 영상 정보 자동 수집
+- AI가 요약 및 분석 제공
+- Notion에 자동 저장
+
+### 2. 전략 분석
+- 마케팅 전략 심층 분석
+- 타겟 오디언스 파악
+- 콘텐츠 개선 방향 제시
+- Notion에 자동 저장
+
+---
+
+## ❓ 문제 해결
+
+### "Python을 찾을 수 없습니다" 오류
+✅ **해결 방법:**
+- Python이 설치되어 있는지 확인
+- Python 설치 시 "Add Python to PATH" 체크했는지 확인
+- 컴퓨터 재시작 후 다시 시도
+
+### "API 키 오류" 또는 "인증 실패" 메시지
+✅ **해결 방법:**
+- 환경 변수가 올바르게 설정되었는지 확인
+- 변수 이름 철자 확인 (`GOOGLE_API_KEY`, `YOUTUBE_API_KEY`)
+- 컴퓨터를 재시작했는지 확인
+- API 키가 유효한지 재확인
+
+### 브라우저가 자동으로 안 열릴 때
+✅ **해결 방법:**
+- 터미널에 표시된 주소(예: `http://localhost:8501`)를 복사
+- 브라우저에 직접 입력하여 접속
+
+### "데이터 수집 완료" 이후 멈춘 것처럼 보일 때
+✅ **정상입니다!**
+- AI가 분석 중입니다 (30초~1분 소요)
+- "데이터 수집 완료" 메시지 후 1~2분 기다려주세요
+- 전략 분석은 더 오래 걸릴 수 있습니다
+
+### 설치 중 오류가 발생할 때
+✅ **해결 방법:**
+- 인터넷 연결 확인
+- `run.bat`을 다시 실행해보세요
+- 안티바이러스 프로그램이 차단하는지 확인
+
+---
+
+## 📁 바로가기 만들기 (선택사항)
+
+편의를 위해 바탕화면에 바로가기를 만들 수 있습니다:
+
+1. `run.bat` 파일을 **우클릭**
+2. "바로가기 만들기" 선택
+3. 생성된 바로가기를 바탕화면으로 드래그
+4. (선택) 바로가기 이름을 "YouTube 분석기"로 변경
+
+이제 바탕화면 아이콘을 클릭하면 바로 실행됩니다!
+
+---
+
+## 📦 파일 구조
+
+```
+youtube-search-agent/
+├── run.bat              ← 이 파일을 실행하세요!
+├── app_new.py           ← 메인 프로그램
+├── requirements.txt     ← 필요한 라이브러리 목록
+├── summary_agent/       ← 기본 분석 에이전트
+├── strategy_agent/      ← 전략 분석 에이전트
+└── venv/                ← 가상환경 (자동 생성됨)
 ```
 
-### 2. API 활성화
-- **Google Cloud Speech-to-Text API** 활성화
-- **YouTube Data API v3** 활성화 및 API 키 발급
+---
 
-### 3. 환경 변수 설정
-```bash
-# .env 파일 생성
-YOUTUBE_API_KEY=your_youtube_api_key_here
-GOOGLE_APPLICATION_CREDENTIALS=path/to/service-account-key.json
-```
+## 📞 문의 및 지원
 
-## 설치
+프로그램 사용 중 문제가 발생하면 개발자에게 연락하세요.
 
-```bash
-# 의존성 설치
-pip install -r requirements.txt
-```
+---
 
-## 사용법
-
-### 1. 전체 분석 (추천)
-```python
-from my_agent.agent import analyze_youtube_video
-
-result = analyze_youtube_video(
-    video_url="https://www.youtube.com/watch?v=VIDEO_ID",
-    youtube_api_key="YOUR_API_KEY",  # 또는 환경변수 사용
-    language_code="ko-KR",  # 한국어
-    max_comments=100
-)
-
-# 결과 출력
-print("메타데이터:", result['metadata'])
-print("원본 텍스트:", result['raw_transcript'][:200])
-print("교정된 텍스트:", result['corrected_transcript'][:200])
-print("콘텐츠 분석:", result['content_analysis'])
-print("댓글 분석:", result['comment_analysis'])
-print("다음 콘텐츠 제안:", result['next_content_suggestions'])
-```
-
-### 2. 텍스트만 추출
-```python
-from my_agent.agent import get_video_transcript
-
-transcript = get_video_transcript(
-    video_url="https://www.youtube.com/watch?v=VIDEO_ID",
-    language_code="ko-KR",
-    fix_errors=True  # 오타 교정
-)
-
-print(transcript)
-```
-
-### 3. 댓글만 분석
-```python
-from my_agent.agent import get_video_comments_analysis
-
-result = get_video_comments_analysis(
-    video_url="https://www.youtube.com/watch?v=VIDEO_ID",
-    youtube_api_key="YOUR_API_KEY",
-    max_comments=100
-)
-
-print("댓글 분석:", result['analysis'])
-```
-
-### 4. Google Agent Kit 사용
-```bash
-# 에이전트 실행
-adk run my_agent
-```
-
-## 주요 함수
-
-### `analyze_youtube_video()`
-전체 분석 파이프라인 실행
-
-**반환값:**
-- `metadata`: 영상 메타데이터 (제목, 조회수, 좋아요 등)
-- `raw_transcript`: 원본 음성 인식 텍스트
-- `corrected_transcript`: 오타가 수정된 텍스트
-- `content_analysis`: 콘텐츠 구조 및 성공 요인 분석
-- `comments`: 수집된 댓글 리스트
-- `comment_analysis`: 댓글 분석 결과
-- `next_content_suggestions`: 다음 콘텐츠 제안
-
-### `get_video_transcript()`
-영상의 텍스트만 추출
-
-### `get_video_comments_analysis()`
-댓글만 분석
-
-## 주의사항
-
-### 비용 관련
-- **Google Cloud Speech-to-Text**: 처음 60분 무료, 이후 유료
-- **YouTube Data API v3**: 무료 할당량 있음 (일일 10,000 쿼리)
-
-### 제한사항
-- 영상 길이가 길수록 Speech-to-Text 처리 시간 증가
-- 댓글이 비활성화된 영상은 댓글 분석 불가
-- 자동 생성 자막이 없는 영상은 음성 인식 필수
-
-## 트러블슈팅
-
-### 1. Speech-to-Text API 인증 오류
-```bash
-gcloud auth application-default login
-```
-
-### 2. YouTube API 할당량 초과
-- API 콘솔에서 할당량 확인
-- 요청 수 줄이기 또는 다음 날까지 대기
-
-### 3. 음성 인식 실패
-- 영상에 음성이 있는지 확인
-- 언어 코드가 올바른지 확인 (한국어: `ko-KR`)
-- 네트워크 연결 확인
-
-## 라이선스
+## 📝 라이선스
 MIT License
